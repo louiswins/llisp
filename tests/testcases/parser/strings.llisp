@@ -1,5 +1,7 @@
 (displayln "abc") ; expect: abc
 
+"(displayln '(a b c))" ; strings don't run
+
 ; backslash escapes
 (displayln "de\tf") ; expect: de	f
 (displayln "g\\h") ; expect: g\h

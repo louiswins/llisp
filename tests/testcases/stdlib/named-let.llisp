@@ -1,0 +1,7 @@
+(define (fib n)
+  (let loop ((n n) (a 0) (b 1))
+    (if (zero? n)
+        a
+        (loop (- n 1) b (+ a b)))))
+
+(displayln (map fib (range 11))) ; expect: (0 1 1 2 3 5 8 13 21 34 55)

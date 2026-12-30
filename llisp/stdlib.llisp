@@ -36,9 +36,20 @@
 ; bootstrap macros
 
 ; quasiquote uses cond which uses let, so avoid quasiquote
-(defmacro (let bindings . body)
-  (cons (cons 'lambda (cons (map car bindings) body))
-        (map cadr bindings)))
+(defmacro (let name-or-bindings . body)
+  (define (let-impl bindings body)
+    (cons (cons 'lambda (cons (map car bindings) body))
+          (map cadr bindings)))
+  (define (named-let name bindings body)
+    (list 'begin
+      (cons 'define
+            (cons (cons name (map car bindings))
+                  body))
+      (cons name (map cadr bindings))))
+  (if (symbol? name-or-bindings)
+    (if (null? body) (error "Named let still needs bindings")
+      (named-let name-or-bindings (car body) (cdr body)))
+    (let-impl name-or-bindings body)))
 
 ; cond in terms of if
 ; (quasiquote) uses (cond), so do it manually

@@ -69,10 +69,8 @@ static _Bool is_valid_allocation(uintptr_t ptr) {
 }
 
 static uintptr_t gc_start_of_stack = 0;
-void gc_init(void *bottom_of_stack) {
-	uintptr_t bottom = (uintptr_t)bottom_of_stack;
-	// round down to correct alignment
-	gc_start_of_stack = bottom - bottom % _Alignof(struct obj);
+void gc_init(struct obj *bottom_of_stack) {
+	gc_start_of_stack = (uintptr_t)bottom_of_stack;
 }
 
 static struct obj *objs_to_mark = NULL;
@@ -167,14 +165,14 @@ static void gc_reverse_hashtab_lookup(struct string *key, struct obj *value, voi
 	}
 }
 
+#pragma warning( push )
+#pragma warning( disable : 4172, justification : "This garbage collector code nonportably messes with the stack" )
 _declspec(noinline)
 static uintptr_t get_end_of_stack() {
-	uintptr_t end_of_stack = (uintptr_t)&end_of_stack;
-	// round up to next valid alignment
-	end_of_stack += _Alignof(struct obj) - 1;
-	end_of_stack -= end_of_stack % _Alignof(struct obj);
-	return end_of_stack;
+	struct obj end_of_stack;
+	return (uintptr_t)&end_of_stack;
 }
+#pragma warning( pop )
 
 void gc_collect() {
 	if (all_allocations == all_allocations_end) return;

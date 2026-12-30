@@ -151,7 +151,7 @@ int realmain(int argc, char *argv[]) {
 
 int main(int argc, char *argv[]) {
 	/* make sure the GC scans everything in main */
-	void *bottom_of_stack = &bottom_of_stack;
-	gc_init(bottom_of_stack);
+	struct obj bottom_of_stack;
+	gc_init(&bottom_of_stack);
 	return realmain(argc, argv);
 }

@@ -1,0 +1,15 @@
+(let ((a 1) (b 2))
+  (displayln a) ; expect: 1
+  (displayln b) ; expect: 2
+  
+  (let ((a b) (b a))
+    (displayln a) ; expect: 2
+    (displayln b) ; expect: 1
+))
+
+(define v 1)
+(displayln (let ((v 2))
+  ((lambda (v)
+    (let ((v 4)) v))
+   3)))
+; expect: 4

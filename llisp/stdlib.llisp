@@ -41,11 +41,13 @@
     (cons (cons 'lambda (cons (map car bindings) body))
           (map cadr bindings)))
   (define (named-let name bindings body)
-    (list 'begin
+    (list (list
+      'lambda
+      ()
       (cons 'define
             (cons (cons name (map car bindings))
                   body))
-      (cons name (map cadr bindings))))
+      (cons name (map cadr bindings)))))
   (if (symbol? name-or-bindings)
     (if (null? body) (error "Named let still needs bindings")
       (named-let name-or-bindings (car body) (cdr body)))

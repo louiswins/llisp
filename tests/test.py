@@ -8,7 +8,8 @@ import sys
 
 # TODO: add the ability to specify which tests to run on the commandline
 TESTCASE_PATH = Path(__file__).parent / 'testcases'
-EXECUTABLE_PATH = Path(__file__).parent.parent / 'x64/Debug/llisp.exe'
+DEFAULT_EXECUTABLE_PATH = Path(__file__).parent.parent / 'x64/Debug/llisp.exe'
+llisp_exe = DEFAULT_EXECUTABLE_PATH
 
 NAME_WIDTH = 60
 
@@ -36,7 +37,7 @@ def find_tests() -> Iterator[Testcase]:
 
 
 def run_test(test: Testcase) -> list[str]:
-    res = subprocess.run([EXECUTABLE_PATH, test.file], capture_output=True, text=True)
+    res = subprocess.run([llisp_exe, test.file], capture_output=True, text=True)
     failures: list[str] = []
     if res.returncode != 0:
         failures.append(f'Exited with {res.returncode}')
@@ -56,10 +57,10 @@ def run_test(test: Testcase) -> list[str]:
 
 if __name__ == '__main__':
     if len(sys.argv) > 1:
-        EXECUTABLE_PATH = Path(sys.argv[1])
+        llisp_exe = Path(sys.argv[1])
 
-    if not EXECUTABLE_PATH.is_file():
-        print(f'Executable {EXECUTABLE_PATH} is not a valid file.', file=sys.stderr)
+    if not llisp_exe.is_file():
+        print(f'Executable {llisp_exe} is not a valid file.', file=sys.stderr)
         sys.exit(1)
     if not TESTCASE_PATH.is_dir():
         print(f'Could not find test cases in {TESTCASE_PATH}.', file=sys.stderr)
